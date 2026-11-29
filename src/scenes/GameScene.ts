@@ -67,6 +67,8 @@ export class GameScene extends Phaser.Scene {
   messageUntil = 0;
   paused = false;
   mechanic?: MechanicSession;
+  private shakeTime = -1;
+
   mechanicErrors: string[] = [];
   practice = false;
   sparkles: { x: number; y: number; vx: number; vy: number; t: number; color: number }[] = [];
@@ -99,6 +101,7 @@ export class GameScene extends Phaser.Scene {
     return p;
   }
   create() {
+    this.shakeTime = -1;
     this.level = this.definition;
     this.mechanicErrors = [];
     this.challenge = new Challenges(this);
@@ -155,7 +158,17 @@ export class GameScene extends Phaser.Scene {
     if (this.level.mechanic)
       this.mechanic = new MechanicSession(
         mechanics[this.level.mechanic],
-        { player: () => this.p, say: (text) => this.say(text) },
+        {
+          player: () => this.p,
+          say: (text) => this.say(text),
+          shake: (seconds) => {
+            this.shakeTime = seconds;
+          },
+          music: (tense) =>
+            tense
+              ? this.music([48, 48, 51, 48, 55, 51, 46, 51], 158)
+              : this.audio.start(this.level.music.notes, this.level.music.tempo, this.level),
+        },
         (error) => {
           this.mechanicErrors.push(String(error));
           console.error('Levelmechaniek uitgeschakeld', error);
@@ -732,6 +745,69 @@ export class GameScene extends Phaser.Scene {
     if (this.level.camera) this.updateCamera(0, true);
     this.say('Nieuw leven. Je verzamelde punten blijven behouden.');
   }
+  private renderShake() {
+    const t = this.shakeTime;
+    if (t < 0 || this.run.finished) {
+      if (this.level.mechanic === 'shoebox-shake') this.cameras.main.setPosition(0, 0);
+      return;
+    }
+    const draw = (
+      id: string,
+      asset: string,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      rotation = 0,
+    ) => {
+      const visual = {
+        asset,
+        frame: 0,
+        mode: 'sprite' as const,
+        fit: 'body' as const,
+        scale: 1,
+        offsetX: 0,
+        offsetY: 0,
+        flipX: false,
+        flipY: false,
+        rotation,
+        alpha: 0.85,
+        depth: 0,
+      };
+      this.assetRenderer?.draw(
+        id,
+        { x, y: y + this.camY, w, h },
+        visual,
+        'idle',
+        this.elapsed,
+        0,
+        1,
+        1,
+        600,
+      );
+    };
+    if (t < 1) draw('shake-hand', 'hand', 675, -108 + Math.min(1, t * 2) * 108, 220, 120);
+    else {
+      const phase = t - 1;
+      this.cameras.main.setPosition(
+        Math.round(Math.sin(phase * 38) * 3),
+        Math.round(Math.sin(phase * 47) * 2),
+      );
+      for (let i = 0; i < 7; i++) {
+        const x = ((i * 193 + phase * (240 + i * 17)) % 1050) - 65;
+        const y = 40 + i * 30 + Math.sin(phase * 7 + i) * 24;
+        draw(
+          'shake-prop-' + i,
+          ['paper', 'ticket', 'medal'][i % 3],
+          x,
+          y,
+          35 + i * 3,
+          19,
+          Math.sin(phase * 8 + i) * 36,
+        );
+      }
+    }
+  }
   renderWorld() {
     const g = this.fg,
       p = this.p;
@@ -755,6 +831,7 @@ export class GameScene extends Phaser.Scene {
       this.bg.fillRect(0, 0, 960, 540);
     }
     this.assetRenderer?.begin();
+    this.renderShake();
     this.assetRenderer?.layers(this.cam, artTime, this.camY);
     g.clear();
     const col = (s: string) => parseInt(s.slice(1), 16);

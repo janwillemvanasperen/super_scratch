@@ -1,3 +1,4 @@
+import { shoeboxShake } from './shoebox-shake';
 import type { Player } from '../entities/player';
 import type { Controls, WorldObject } from './world-types';
 
@@ -11,6 +12,8 @@ export type MechanicEvent =
 type Context = {
   player: () => Player;
   say: (text: string) => void;
+  shake?: (seconds: number) => void;
+  music?: (tense: boolean) => void;
   cleanup: (callback: () => void) => void;
 };
 type Mechanic = {
@@ -20,6 +23,7 @@ type Mechanic = {
 type Factory = (context: Context) => Mechanic;
 
 export const mechanics = {
+  'shoebox-shake': shoeboxShake,
   wind: () => {
     let elapsed = 0;
     return {

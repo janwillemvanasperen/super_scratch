@@ -1,0 +1,1334 @@
+{
+  "id": "angry-ants",
+  "version": 1,
+  "name": "Angry Ants",
+  "difficulty": "Hard",
+  "story": "Jarenlang lag Baba de modepop vergeten in een oude schoenendoos. Maar wanneer een leger boze mieren probeert te ontsnappen, komt ze in actie. Vind lijm, karton en plakband, dicht de scheur en bescherm de mensenwereld. En pas op: de doos blijft niet altijd stilstaan!",
+  "goal": "Vind lijm, karton en plakband in die volgorde. Bereik daarna de scheur.",
+  "makers": [
+    {
+      "name": "Jan Willem",
+      "avatar": "#ee995f"
+    },
+    {
+      "name": "Mika",
+      "avatar": "#81b868"
+    }
+  ],
+  "palette": {
+    "sky": "#392736",
+    "far": "#704a58",
+    "near": "#ab7257",
+    "ground": "#70402e",
+    "accent": "#ffcf74"
+  },
+  "character": {
+    "name": "Baba de modepop",
+    "color": "#f76ba9",
+    "visual": {
+      "asset": "baba",
+      "fit": "native",
+      "offsetX": -5,
+      "offsetY": -10,
+      "animations": {
+        "idle": {
+          "frames": [
+            0
+          ]
+        },
+        "walk": {
+          "frames": [
+            1,
+            0,
+            2,
+            0
+          ],
+          "fps": 11
+        },
+        "jump": {
+          "frames": [
+            3
+          ]
+        },
+        "fall": {
+          "frames": [
+            4
+          ]
+        },
+        "hurt": {
+          "frames": [
+            5
+          ]
+        },
+        "victory": {
+          "frames": [
+            6,
+            7
+          ],
+          "fps": 3
+        }
+      }
+    }
+  },
+  "music": {
+    "tempo": 132,
+    "notes": [
+      72,
+      76,
+      79,
+      76,
+      74,
+      77,
+      81,
+      77,
+      71,
+      74,
+      79,
+      74,
+      72,
+      76,
+      84,
+      79
+    ]
+  },
+  "audio": {
+    "effects": {
+      "enemy": "chirp",
+      "hurt": "chirp",
+      "finish": "rip"
+    }
+  },
+  "world": {
+    "width": 9000,
+    "height": 540
+  },
+  "spawn": {
+    "x": 47,
+    "y": 446
+  },
+  "targetTime": 48,
+  "mechanic": "shoebox-shake",
+  "instructions": "Spring op de tickets. Vind eerst de lijm en kijk uit voor de mieren.",
+  "assets": {
+    "baba": {
+      "type": "sheet",
+      "src": "assets/angry-ants/baba.png",
+      "frameWidth": 32,
+      "frameHeight": 40,
+      "frameCount": 8
+    },
+    "red": {
+      "type": "sheet",
+      "src": "assets/angry-ants/red.png",
+      "frameWidth": 34,
+      "frameHeight": 24,
+      "frameCount": 2
+    },
+    "green": {
+      "type": "sheet",
+      "src": "assets/angry-ants/green.png",
+      "frameWidth": 34,
+      "frameHeight": 24,
+      "frameCount": 2
+    },
+    "purple": {
+      "type": "sheet",
+      "src": "assets/angry-ants/purple.png",
+      "frameWidth": 34,
+      "frameHeight": 24,
+      "frameCount": 2
+    },
+    "cardboard": {
+      "type": "image",
+      "src": "assets/angry-ants/cardboard.png"
+    },
+    "crumble": {
+      "type": "image",
+      "src": "assets/angry-ants/crumble.png"
+    },
+    "medal": {
+      "type": "image",
+      "src": "assets/angry-ants/medal.png"
+    },
+    "marbles": {
+      "type": "image",
+      "src": "assets/angry-ants/marbles.png"
+    },
+    "token": {
+      "type": "image",
+      "src": "assets/angry-ants/token.png"
+    },
+    "ticket": {
+      "type": "image",
+      "src": "assets/angry-ants/ticket.png"
+    },
+    "glue": {
+      "type": "image",
+      "src": "assets/angry-ants/glue.png"
+    },
+    "patch": {
+      "type": "image",
+      "src": "assets/angry-ants/patch.png"
+    },
+    "tape": {
+      "type": "image",
+      "src": "assets/angry-ants/tape.png"
+    },
+    "firecard": {
+      "type": "image",
+      "src": "assets/angry-ants/firecard.png"
+    },
+    "paper": {
+      "type": "image",
+      "src": "assets/angry-ants/paper.png"
+    },
+    "checkpoint": {
+      "type": "image",
+      "src": "assets/angry-ants/checkpoint.png"
+    },
+    "makers": {
+      "type": "image",
+      "src": "assets/angry-ants/makers.png"
+    },
+    "king": {
+      "type": "image",
+      "src": "assets/angry-ants/king.png"
+    },
+    "wall": {
+      "type": "image",
+      "src": "assets/angry-ants/wall.png"
+    },
+    "throne": {
+      "type": "image",
+      "src": "assets/angry-ants/throne.png"
+    },
+    "tear": {
+      "type": "image",
+      "src": "assets/angry-ants/tear.png"
+    },
+    "repaired": {
+      "type": "image",
+      "src": "assets/angry-ants/repaired.png"
+    },
+    "hand": {
+      "type": "image",
+      "src": "assets/angry-ants/hand.png"
+    },
+    "cover": {
+      "type": "image",
+      "src": "assets/angry-ants/cover.png"
+    },
+    "ending": {
+      "type": "image",
+      "src": "assets/angry-ants/ending.png"
+    },
+    "chirp": {
+      "type": "audio",
+      "src": "assets/angry-ants/chirp.wav"
+    },
+    "rip": {
+      "type": "audio",
+      "src": "assets/angry-ants/rip.wav"
+    }
+  },
+  "presentation": {
+    "card": "cover",
+    "story": "cover",
+    "completion": "ending"
+  },
+  "background": {
+    "layers": [
+      {
+        "id": "doos",
+        "width": 960,
+        "height": 540,
+        "repeatX": true,
+        "parallax": 0.28,
+        "visual": {
+          "asset": "wall"
+        }
+      }
+    ]
+  },
+  "styles": {
+    "coin": {
+      "asset": "token"
+    },
+    "projectile": {
+      "asset": "paper"
+    }
+  },
+  "goals": [
+    {
+      "label": "Lijm",
+      "condition": {
+        "type": "items",
+        "ids": [
+          "glue"
+        ]
+      }
+    },
+    {
+      "label": "Karton",
+      "condition": {
+        "type": "items",
+        "ids": [
+          "patch"
+        ]
+      }
+    },
+    {
+      "label": "Plakband",
+      "condition": {
+        "type": "items",
+        "ids": [
+          "tape"
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "found-glue",
+      "when": [
+        {
+          "label": "Lijm",
+          "condition": {
+            "type": "items",
+            "ids": [
+              "glue"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "object",
+          "target": "patch",
+          "action": "enable"
+        },
+        {
+          "type": "object",
+          "target": "cp1",
+          "action": "enable"
+        },
+        {
+          "type": "message",
+          "text": "Lijm gevonden. Zoek nu het karton."
+        }
+      ]
+    },
+    {
+      "id": "found-patch",
+      "when": [
+        {
+          "label": "Karton",
+          "condition": {
+            "type": "items",
+            "ids": [
+              "patch"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "object",
+          "target": "tape",
+          "action": "enable"
+        },
+        {
+          "type": "object",
+          "target": "cp2",
+          "action": "enable"
+        },
+        {
+          "type": "message",
+          "text": "Karton gevonden. Het plakband ligt voorbij de medailles."
+        }
+      ]
+    },
+    {
+      "id": "repair",
+      "when": [
+        {
+          "label": "Bij de scheur",
+          "condition": {
+            "type": "visit",
+            "ids": [
+              "at-tear"
+            ]
+          }
+        },
+        {
+          "label": "Alle materialen",
+          "condition": {
+            "type": "items",
+            "ids": [
+              "glue",
+              "patch",
+              "tape"
+            ]
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "object",
+          "target": "finish",
+          "action": "enable"
+        },
+        {
+          "type": "object",
+          "target": "open",
+          "action": "hide"
+        },
+        {
+          "type": "object",
+          "target": "sealed",
+          "action": "enable"
+        },
+        {
+          "type": "message",
+          "text": "De scheur is dicht. Tijd voor een selfie!"
+        }
+      ]
+    }
+  ],
+  "objects": [
+    {
+      "id": "floor-1",
+      "kind": "ground",
+      "x": 0,
+      "y": 480,
+      "w": 950,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "floor-2",
+      "kind": "ground",
+      "x": 1060,
+      "y": 480,
+      "w": 880,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "floor-3",
+      "kind": "ground",
+      "x": 2040,
+      "y": 480,
+      "w": 1050,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "floor-4",
+      "kind": "ground",
+      "x": 3210,
+      "y": 480,
+      "w": 950,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "floor-5",
+      "kind": "ground",
+      "x": 4290,
+      "y": 480,
+      "w": 840,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "floor-6",
+      "kind": "ground",
+      "x": 6450,
+      "y": 480,
+      "w": 2550,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "photo",
+      "kind": "decoration",
+      "x": 7,
+      "y": 365,
+      "w": 112,
+      "h": 76,
+      "visual": {
+        "asset": "makers"
+      },
+      "text": "Jan Willem en Mika"
+    },
+    {
+      "id": "first-crack",
+      "kind": "decoration",
+      "x": 145,
+      "y": 246,
+      "w": 58,
+      "h": 120,
+      "visual": {
+        "asset": "tear"
+      }
+    },
+    {
+      "id": "first-ticket",
+      "kind": "surface",
+      "x": 215,
+      "y": 420,
+      "w": 118,
+      "h": 17,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "first-coin",
+      "kind": "coin",
+      "x": 250,
+      "y": 392,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "mint-coin",
+      "kind": "coin",
+      "x": 438,
+      "y": 453,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "red-1",
+      "kind": "enemy",
+      "x": 700,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "red",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 1,
+        "damage": 1,
+        "bar": false,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "patrol",
+          "speed": 38,
+          "range": 54
+        }
+      }
+    },
+    {
+      "id": "medal-1",
+      "kind": "movingX",
+      "x": 965,
+      "y": 407,
+      "w": 85,
+      "h": 21,
+      "speed": 54,
+      "range": 22,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "red-2",
+      "kind": "enemy",
+      "x": 1270,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "red",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 1,
+        "damage": 1,
+        "bar": false,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "patrol",
+          "speed": 38,
+          "range": 54
+        }
+      }
+    },
+    {
+      "id": "glue",
+      "kind": "bonus",
+      "x": 1515,
+      "y": 448,
+      "w": 28,
+      "h": 30,
+      "enabled": true,
+      "visual": {
+        "asset": "glue"
+      }
+    },
+    {
+      "id": "cp1",
+      "kind": "checkpoint",
+      "x": 1610,
+      "y": 432,
+      "w": 26,
+      "h": 48,
+      "respawn": {
+        "x": 1644,
+        "y": 450
+      },
+      "enabled": false,
+      "visual": {
+        "asset": "checkpoint"
+      }
+    },
+    {
+      "id": "hint-1",
+      "kind": "decoration",
+      "x": 1815,
+      "y": 411,
+      "w": 65,
+      "h": 31,
+      "text": "Groene mieren springen. Raak ze twee keer of spring voorbij.",
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "medal-2",
+      "kind": "movingX",
+      "x": 1950,
+      "y": 420,
+      "w": 85,
+      "h": 21,
+      "speed": 54,
+      "range": 22,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "green-1",
+      "kind": "enemy",
+      "x": 2240,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "green",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 2,
+        "damage": 2,
+        "bar": true,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "patrol",
+          "speed": 28,
+          "range": 42,
+          "jump": 295,
+          "interval": 2.2
+        }
+      }
+    },
+    {
+      "id": "ticket-2",
+      "kind": "surface",
+      "x": 2400,
+      "y": 408,
+      "w": 115,
+      "h": 17,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "portrait",
+      "kind": "switch",
+      "x": 2525,
+      "y": 412,
+      "w": 64,
+      "h": 68,
+      "visual": {
+        "asset": "king",
+        "rotation": -7
+      },
+      "trigger": {
+        "mode": "once",
+        "on": [
+          {
+            "type": "object",
+            "target": "royal-door",
+            "action": "enable"
+          },
+          {
+            "type": "object",
+            "target": "portrait",
+            "action": "hide"
+          },
+          {
+            "type": "message",
+            "text": "Achter het portret zit een poort. Druk nog eens omhoog."
+          }
+        ]
+      }
+    },
+    {
+      "id": "royal-door",
+      "kind": "teleporter",
+      "x": 2536,
+      "y": 426,
+      "w": 36,
+      "h": 54,
+      "enabled": false,
+      "portal": {
+        "destination": {
+          "object": "return"
+        }
+      },
+      "visual": {
+        "asset": "king",
+        "alpha": 0.45
+      }
+    },
+    {
+      "id": "patch",
+      "kind": "bonus",
+      "x": 2830,
+      "y": 448,
+      "w": 28,
+      "h": 30,
+      "enabled": false,
+      "visual": {
+        "asset": "patch"
+      }
+    },
+    {
+      "id": "cp2",
+      "kind": "checkpoint",
+      "x": 2930,
+      "y": 432,
+      "w": 26,
+      "h": 48,
+      "respawn": {
+        "x": 2964,
+        "y": 450
+      },
+      "enabled": false,
+      "visual": {
+        "asset": "checkpoint"
+      }
+    },
+    {
+      "id": "medal-3",
+      "kind": "movingX",
+      "x": 3100,
+      "y": 417,
+      "w": 85,
+      "h": 21,
+      "speed": 54,
+      "range": 22,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "fire",
+      "kind": "invincible",
+      "x": 3440,
+      "y": 439,
+      "w": 28,
+      "h": 38,
+      "duration": 7,
+      "visual": {
+        "asset": "firecard"
+      }
+    },
+    {
+      "id": "green-2",
+      "kind": "enemy",
+      "x": 3690,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "green",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 2,
+        "damage": 2,
+        "bar": true,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "patrol",
+          "speed": 28,
+          "range": 42,
+          "jump": 295,
+          "interval": 2.2
+        }
+      }
+    },
+    {
+      "id": "marble-run",
+      "kind": "surface",
+      "x": 3870,
+      "y": 466,
+      "w": 175,
+      "h": 14,
+      "surface": {
+        "type": "ice"
+      },
+      "visual": {
+        "asset": "marbles",
+        "mode": "tile",
+        "scale": 1.5
+      }
+    },
+    {
+      "id": "medal-4",
+      "kind": "movingX",
+      "x": 4168,
+      "y": 420,
+      "w": 85,
+      "h": 21,
+      "speed": 54,
+      "range": 22,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "breaking",
+      "kind": "collapsePlatform",
+      "x": 4380,
+      "y": 411,
+      "w": 115,
+      "h": 18,
+      "collapse": {
+        "delay": 0.65,
+        "returnAfter": 2.8
+      },
+      "visual": {
+        "asset": "crumble"
+      }
+    },
+    {
+      "id": "purple-1",
+      "kind": "enemy",
+      "x": 4630,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "purple",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 3,
+        "damage": 2,
+        "bar": true,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "stand",
+          "detect": 370,
+          "interval": 2.5,
+          "shoot": {
+            "direction": "horizontal",
+            "speed": 135
+          }
+        }
+      }
+    },
+    {
+      "id": "paper-step",
+      "kind": "surface",
+      "x": 4775,
+      "y": 410,
+      "w": 120,
+      "h": 17,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "red-3",
+      "kind": "enemy",
+      "x": 4930,
+      "y": 450,
+      "w": 42,
+      "h": 30,
+      "visual": {
+        "asset": "red",
+        "animations": {
+          "walk": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 9
+          },
+          "idle": {
+            "frames": [
+              0,
+              1
+            ],
+            "fps": 3
+          },
+          "attack": {
+            "frames": [
+              1
+            ],
+            "fps": 3
+          }
+        }
+      },
+      "enemy": {
+        "hp": 1,
+        "damage": 1,
+        "bar": false,
+        "hitDelay": 0.65,
+        "accepts": [
+          "stomp",
+          "power",
+          "throw"
+        ],
+        "behavior": {
+          "move": "patrol",
+          "speed": 38,
+          "range": 54
+        }
+      }
+    },
+    {
+      "id": "medal-5",
+      "kind": "movingX",
+      "x": 5140,
+      "y": 426,
+      "w": 85,
+      "h": 21,
+      "speed": 54,
+      "range": 22,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "tape",
+      "kind": "bonus",
+      "x": 6760,
+      "y": 448,
+      "w": 28,
+      "h": 30,
+      "enabled": false,
+      "visual": {
+        "asset": "tape"
+      }
+    },
+    {
+      "id": "hint-2",
+      "kind": "decoration",
+      "x": 6670,
+      "y": 407,
+      "w": 62,
+      "h": 30,
+      "text": "Plakband vooruit. De brede bodem is een veilige wachtplek.",
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "after-shake",
+      "kind": "surface",
+      "x": 7310,
+      "y": 421,
+      "w": 152,
+      "h": 18,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "open",
+      "kind": "decoration",
+      "x": 7750,
+      "y": 311,
+      "w": 93,
+      "h": 169,
+      "visual": {
+        "asset": "tear"
+      }
+    },
+    {
+      "id": "sealed",
+      "kind": "decoration",
+      "x": 7750,
+      "y": 311,
+      "w": 93,
+      "h": 169,
+      "enabled": false,
+      "visual": {
+        "asset": "repaired"
+      }
+    },
+    {
+      "id": "at-tear",
+      "kind": "objective",
+      "x": 7750,
+      "y": 380,
+      "w": 100,
+      "h": 100
+    },
+    {
+      "id": "finish",
+      "kind": "finish",
+      "x": 7810,
+      "y": 392,
+      "w": 31,
+      "h": 88,
+      "enabled": false,
+      "visual": {
+        "asset": "repaired",
+        "alpha": 0
+      },
+      "requirements": [
+        {
+          "label": "Alle materialen",
+          "condition": {
+            "type": "items",
+            "ids": [
+              "glue",
+              "patch",
+              "tape"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "throne-wall",
+      "kind": "wall",
+      "x": 7980,
+      "y": 0,
+      "w": 42,
+      "h": 480,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile"
+      }
+    },
+    {
+      "id": "return",
+      "kind": "teleporter",
+      "x": 8210,
+      "y": 419,
+      "w": 46,
+      "h": 61,
+      "portal": {
+        "destination": {
+          "x": 2600,
+          "y": 450
+        }
+      },
+      "visual": {
+        "asset": "king"
+      }
+    },
+    {
+      "id": "throne",
+      "kind": "decoration",
+      "x": 8390,
+      "y": 300,
+      "w": 200,
+      "h": 180,
+      "visual": {
+        "asset": "throne"
+      }
+    },
+    {
+      "id": "royal-secret",
+      "kind": "secret",
+      "x": 8410,
+      "y": 409,
+      "w": 140,
+      "h": 71,
+      "text": "De troonzaal van de mierenkoning!"
+    },
+    {
+      "id": "royal-coin-0",
+      "kind": "coin",
+      "x": 8320,
+      "y": 448,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "royal-coin-1",
+      "kind": "coin",
+      "x": 8380,
+      "y": 448,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "royal-coin-2",
+      "kind": "coin",
+      "x": 8440,
+      "y": 448,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "royal-coin-3",
+      "kind": "coin",
+      "x": 8500,
+      "y": 448,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "royal-coin-4",
+      "kind": "coin",
+      "x": 8560,
+      "y": 448,
+      "w": 22,
+      "h": 22
+    },
+    {
+      "id": "memory-walk",
+      "kind": "ground",
+      "x": 5250,
+      "y": 480,
+      "w": 1200,
+      "h": 60,
+      "visual": {
+        "asset": "cardboard",
+        "mode": "tile",
+        "scale": 2
+      }
+    },
+    {
+      "id": "ticket-bridge",
+      "kind": "surface",
+      "x": 5480,
+      "y": 410,
+      "w": 115,
+      "h": 18,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "memory-medal",
+      "kind": "decoration",
+      "x": 5755,
+      "y": 345,
+      "w": 90,
+      "h": 34,
+      "visual": {
+        "asset": "medal"
+      }
+    },
+    {
+      "id": "paper-bank",
+      "kind": "surface",
+      "x": 6050,
+      "y": 403,
+      "w": 124,
+      "h": 17,
+      "surface": {
+        "type": "oneWay"
+      },
+      "visual": {
+        "asset": "ticket"
+      }
+    },
+    {
+      "id": "memory-note",
+      "kind": "decoration",
+      "x": 6250,
+      "y": 402,
+      "w": 68,
+      "h": 35,
+      "visual": {
+        "asset": "ticket"
+      },
+      "text": "Het plakband ligt vlak voor je."
+    }
+  ]
+}

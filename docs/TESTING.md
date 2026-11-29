@@ -154,3 +154,10 @@ Echte Phaser-renderer in de lokale browser. Circa 2,2 seconden per wereld vanaf 
 | Hoge testwereld | 1.118 | 192 | 16,64 | 5,50 |
 
 Dit is geen langdurige geheugentest of meting op een tweede schoollaptop. Niet ieder zoneonderdeel is handmatig uitgespeeld. De productiebuild bevat de Playground, maar geen lokale bouwerspagina, stresswereld of testlab. De bestaande Vite-waarschuwing voor de grote gamebundel blijft staan.
+
+## Pilot Angry Ants – 29 november 2026
+
+- De automatische route gebruikt normale gesimuleerde toetsen van start tot finish, zonder teleport of geheime kamer. Ze controleert 30–60 seconden speeltijd, lijm → karton → plakband, precies één schudmoment en opruiming van het effect.
+- Een gerichte integratietest controleert de geblokkeerde finish, materiaalvolgorde, beide checkpoints, behoud van materialen bij levensverlies, sterwerking, het afbreken van schudden bij levensverlies en heen/terug via de geheime poorten.
+- Echte browser: openingssprong en eerste traject met toetsen gespeeld en respawn gecontroleerd. Met de bouwersmodus de drie materialen opgepakt, de handwaarschuwing gerenderd en daarna naar de gerepareerde scheur gelopen. De selfiepose was zichtbaar. Geen consolefouten. De volledige route is in simulatie getest; de browsercontrole was gericht, met positiekeuze voor het late traject. Muziek en WAV-bestanden zijn niet subjectief afgeluisterd.
+- Het portret opent via ↑ en de poort via een tweede ↑. De finish toont een gerepareerde scheur en selfie; er is geen afzonderlijke aanbrengscène. De vuurkaart gebruikt het bestaande stergedrag, één HP per geldige treffer. Illustraties en namen zijn merkloos. De drie materialen gebruiken bestaande bonusitems en geven elk 500 punten.

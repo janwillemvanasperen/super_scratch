@@ -1,3 +1,4 @@
+import { MechanicSession, mechanics } from '../src/mechanics/registry';
 import { describe, it, expect, vi } from 'vitest';
 vi.mock('phaser', () => ({
   default: {
@@ -162,21 +163,37 @@ describe('gameplay integration', () => {
     expect(hooks.finish).toHaveBeenCalledOnce();
     expect(s.run.finished).toBe(true);
   });
-  for (const id of ['tutorial', 'first-adventure', 'midnight-city', 'deep-sea-treasure'])
+  for (const id of [
+    'tutorial',
+    'first-adventure',
+    'midnight-city',
+    'deep-sea-treasure',
+    'angry-ants/level',
+  ])
     it(`completes ${id} with simulated controls, no teleport`, () => {
       const { s, step } = setup(id);
+      const shake: number[] = [];
+      if (id === 'angry-ants/level')
+        s.mechanic = new MechanicSession(
+          mechanics['shoebox-shake'],
+          { player: () => s.p, say: (text) => s.say(text), shake: (t) => shake.push(t) },
+          (error) => {
+            throw error;
+          },
+        );
       let jumpRelease = 0;
       let lastJump = -100;
       const trace: { x: number; y: number; l: number }[] = [];
       for (let i = 0; i < 120 * 180 && !s.run.finished && !s.paused; i++) {
         const p = s.p;
         s.keys.right.isDown = true;
-        s.keys.up.isDown = i % 20 < 10;
+        s.keys.up.isDown = id !== 'angry-ants/level' && i % 20 < 10;
         s.keys.down.isDown = i % 20 < 10;
         const threats = s.objects.filter(
           (o) =>
             o.alive &&
             [
+              'enemy',
               'walker',
               'chaser',
               'jumper',
@@ -189,9 +206,9 @@ describe('gameplay integration', () => {
               'wall',
             ].includes(o.kind),
         );
-        const danger = threats.some(
-          (o) => o.x >= p.x - 5 && o.x - p.x < 90 && Math.abs(o.y - p.y) < 65,
-        );
+        const danger =
+          (id === 'angry-ants/level' && p.x > 3780 && p.x < 3852) ||
+          threats.some((o) => o.x >= p.x - 5 && o.x - p.x < 90 && Math.abs(o.y - p.y) < 65);
         const ground = s.objects.filter((o) => o.kind === 'ground');
         const ahead = ground.some((o) => p.x + 90 >= o.x && p.x + 90 < o.x + o.w);
         // The secret-room wall requires the explicitly signposted passage.
@@ -205,8 +222,23 @@ describe('gameplay integration', () => {
         step(1);
         if (i % 120 === 0) trace.push({ x: Math.round(p.x), y: Math.round(p.y), l: s.run.lives });
       }
-      expect(s.run.finished, JSON.stringify(trace.slice(-20))).toBe(true);
+      expect(
+        s.run.finished,
+        JSON.stringify({ trace: trace.slice(-6), claimed: [...s.run.claimed], message: s.message }),
+      ).toBe(true);
       expect(s.run.lives).toBeGreaterThan(0);
+      if (id === 'angry-ants/level') {
+        expect([...s.run.claimed].filter((x) => ['glue', 'patch', 'tape'].includes(x))).toEqual([
+          'glue',
+          'patch',
+          'tape',
+        ]);
+        expect(s.run.secrets).toBe(0);
+        expect(shake.filter((t) => t === 0)).toHaveLength(1);
+        expect(shake.at(-1)).toBe(-1);
+        expect(s.run.seconds).toBeGreaterThanOrEqual(30);
+        expect(s.run.seconds).toBeLessThanOrEqual(60);
+      }
     });
 });
 
@@ -420,4 +452,72 @@ it('restores health and respawns after repeated practice falls without reducing 
   }
   expect(s.run.coins).toBe(1);
   expect(s.powers.shield).toBeUndefined();
+});
+
+it('keeps the angry ants puzzle ordered through death and makes the throne room optional', () => {
+  const { s, step } = setup('angry-ants/level');
+  const object = (id: string) => s.objects.find((o) => o.id === id)!;
+  const at = (id: string) => {
+    const o = object(id);
+    Object.assign(s.p, { x: o.x + 3, y: 450, vx: 0, vy: 0 });
+  };
+  const interact = () => {
+    s.keys.up.isDown = false;
+    step(1);
+    s.keys.up.isDown = true;
+    step(1);
+    s.keys.up.isDown = false;
+  };
+  const shake: number[] = [];
+  s.mechanic = new MechanicSession(
+    mechanics['shoebox-shake'],
+    { player: () => s.p, say: (text) => s.say(text), shake: (t) => shake.push(t) },
+    (e) => {
+      throw e;
+    },
+  );
+  at('tape');
+  step(1);
+  expect(s.run.claimed.has('tape')).toBe(false);
+  at('finish');
+  step(1);
+  expect(s.run.finished).toBe(false);
+  at('glue');
+  step(1);
+  at('cp1');
+  step(1);
+  expect(s.checkpointId).toBe('cp1');
+  s.loseLife();
+  at('patch');
+  step(1);
+  at('cp2');
+  step(1);
+  expect(s.checkpointId).toBe('cp2');
+  s.loseLife();
+  at('fire');
+  step(1);
+  expect(s.powers.invincible).toBeGreaterThan(0);
+  at('tape');
+  step(1);
+  expect(shake).toEqual([0]);
+  s.loseLife();
+  expect(s.run.lives).toBe(0);
+  expect(shake.at(-1)).toBe(-1);
+  expect([...s.run.claimed]).toEqual(expect.arrayContaining(['glue', 'patch', 'tape']));
+  const fresh = setup('angry-ants/level'),
+    portrait = fresh.s.objects.find((o) => o.id === 'portrait')!;
+  fresh.s.p.x = portrait.x + 13;
+  fresh.s.p.y = 450;
+  fresh.s.keys.up.isDown = true;
+  fresh.step(1);
+  fresh.s.keys.up.isDown = false;
+  fresh.step(1);
+  fresh.s.keys.up.isDown = true;
+  fresh.step(1);
+  expect(fresh.s.p.x).toBeGreaterThan(8000);
+  fresh.s.keys.up.isDown = false;
+  fresh.step(100);
+  fresh.s.keys.up.isDown = true;
+  fresh.step(1);
+  expect(fresh.s.p.x).toBeLessThan(3000);
 });

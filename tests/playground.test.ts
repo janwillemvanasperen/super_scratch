@@ -25,6 +25,7 @@ describe('Playground', () => {
       'midnight-city.json',
       'deep-sea-treasure.json',
       'crystal-workshop.json',
+      'angry-ants/level.json',
     ]);
     expect(levelSchema.safeParse(makeZone(zones[0])).success).toBe(false);
   });
