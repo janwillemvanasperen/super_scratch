@@ -1,0 +1,245 @@
+# Bouwopdracht – Escape from overtollig voedselafval
+
+## 1. Rol en opdracht
+
+Je bent een ervaren game developer en level designer met kennis van Super Scratch V2.5.0.
+
+Bouw een volledig speelbaar 2D-platformlevel met de naam:
+
+*Escape from overtollig voedselafval*
+
+Makers: Jaap en Thomas.
+
+Gebruik de bestaande architectuur, objecttypen, physics, interacties en spelregels van Super Scratch. Onderzoek eerst de bestaande projectstructuur en implementeer het level volgens de bestaande conventies.
+
+Bouw uitsluitend dit level. Verander geen bestaande algemene spelmechanieken tenzij dat strikt noodzakelijk is.
+
+## 2. Verhaal
+
+Een leerling opent na de vakantie de koelkast in het Scratch-lokaal om iets te eten.
+
+De koelkast is wekenlang niet schoongemaakt. De koelkast begint plotseling te trillen en de leerling wordt naar binnen gezogen.
+
+Binnen bevindt zich een gigantische wereld vol bedorven voedsel. Kaas, brood en schimmel zijn veranderd in levende monsters.
+
+De leerling moet omhoog klimmen en ontsnappen. De gewone uitgang is geblokkeerd. Uiteindelijk kan een beschimmelde boterham worden gebruikt om een oud, vies tosti-ijzer te activeren.
+
+Na de ontsnapping blijkt ook het hele klaslokaal besmet te zijn. Zelfs de docent is veranderd in een schimmelmonster.
+
+## 3. Visuele stijl
+
+Gebruik een cartoonachtige pixel-artstijl met een combinatie van humor en horror.
+
+Hoofdkleuren:
+- Groen
+- Geel
+- Bruin
+
+De omgeving is een realistische, maar gigantische koelkast.
+
+Gebruik:
+- Grote melkpakken en flessen.
+- Kaasblokken als platforms.
+- Potten en voedselverpakkingen.
+- Beschimmelde boterhammen.
+- Groene slijmsporen.
+- Vieze koelkastlades.
+- Overdreven grote voedselresten.
+
+De koelkast moet herkenbaar blijven als een koelkast. Maak er geen abstracte fantasiewereld van.
+
+Werk met vijf visuele lagen:
+1. Verre achtergrond: koelkastachterwand met groen-geel licht.
+2. Nabije achtergrond: potten, flessen en verpakkingen.
+3. Gameplay: planken, platforms, lades en obstakels.
+4. Decoratie: bewegende schimmel, wiebelende potten en vallende melkdruppels.
+5. Voorgrond: grote voedselresten en slierten slijm.
+
+## 4. Personages
+
+### Hoofdpersoon
+Een gewone leerling met rugzak en schoolkleding.
+
+### Vijand 1: Kaasgeest
+- Zweeft door de lucht.
+- Kan de speler achtervolgen.
+- Heeft een herkenbare kaasvorm.
+- Heeft groene schimmel en een grappig gezicht.
+
+### Vijand 2: Broodspook
+- Zweeft heen en weer.
+- Bewaakt belangrijke plekken.
+- Heeft de vorm van een oude boterham.
+- Is eenvoudiger te ontwijken dan de kaasgeest.
+
+### Vijand 3: Schimmelmonster
+- Groot en gevaarlijk.
+- Bewaakt de uitgang.
+- Schiet groene slijmballen af.
+- Moet worden ontweken en slim gepasseerd.
+
+### Geheime personages
+Jaap en Thomas zijn twee grappige, willekeurige gamefiguren. Verstop ze in de geheime bonusruimte. De speler kan ze bevrijden.
+
+## 5. Levelstructuur
+
+Maak één aaneengesloten level met vijf opeenvolgende momenten.
+
+### Moment 1 – Introductie
+- De leerling opent de koelkast.
+- De koelkast begint te trillen.
+- De leerling wordt naar binnen gezogen.
+- De speler begint onderaan de koelkast.
+
+### Moment 2 – Eerste uitdaging
+- Gebruik omgevallen melkpakken en wiebelende potten als platforms.
+- De speler moet omhoog springen.
+- Plaats een broodspook dat heen en weer zweeft.
+- De speler moet het juiste moment kiezen om langs het broodspook te springen.
+- Plaats checkpoint 1 na deze uitdaging.
+
+### Moment 3 – Variatie
+- Maak een rivier van groene smurrie.
+- Gebruik bewegende kaasplatforms om de smurrie over te steken.
+- Plaats een kaasgeest die de speler achtervolgt.
+- Maak een verborgen doorgang achter beschimmelde boterhammen.
+- Achter deze doorgang bevindt zich een optionele bonusruimte met een extra vijand, bonuspunten en de geheime personages Jaap en Thomas.
+- Plaats checkpoint 2 na het smurriegebied.
+
+### Moment 4 – Climax
+- Plaats het grote schimmelmonster als eindbaas.
+- Het monster bewaakt de uitgang.
+- Het schiet groene slijmballen af.
+- De speler moet de aanvallen ontwijken en het bewegingspatroon leren herkennen.
+- Gebruik platforms en obstakels om de speler langs het monster te laten komen.
+- Maak dit het moeilijkste gedeelte van het level.
+
+### Moment 5 – Ontsnapping
+- Plaats een oud, vies tosti-ijzer bij de uitgang.
+- De speler moet een beschimmelde boterham verzamelen.
+- De boterham kan worden meegenomen en in het tosti-ijzer worden geplaatst.
+- Het tosti-ijzer activeert vervolgens de geheime doorgang of uitgang.
+- Zodra de speler de finish bereikt, wordt het level voltooid.
+- Toon als eindverrassing dat het hele klaslokaal besmet is en de docent in een schimmelmonster is veranderd.
+
+## 6. Verzamelobjecten
+
+Gebruik de bestaande verzamelobjecten van Super Scratch.
+
+- Kaasmunten: 100 punten per munt.
+- Hartjes: herstellen gezondheid.
+- Vieze voedselresten: bonuspunten.
+- Beschimmelde boterham: nodig voor het activeren van het tosti-ijzer.
+
+Verstop extra bonusvoedsel op gevaarlijke en moeilijk bereikbare plekken.
+
+Zorg dat verzamelobjecten na verlies van een leven niet opnieuw punten opleveren.
+
+## 7. Bewegende omgevingsdetails
+
+Gebruik de volgende vijf details:
+1. Groene schimmel die over koelkastplanken kruipt.
+2. Druppels bedorven melk die van het plafond vallen.
+3. Potten en flessen die heen en weer wiebelen.
+4. Een koelkastlamp die knippert of soms uitvalt.
+5. Voedselresten die onverwacht uit een lade springen.
+
+Deze details moeten de wereld levendig maken, maar mogen de besturing en zichtbaarheid niet hinderen.
+
+Laat de omgeving steeds gevaarlijker en chaotischer worden naarmate de speler hoger komt.
+
+## 8. Muziek en geluid
+
+Gebruik spannende muziek met komische geluidseffecten.
+
+Denk aan:
+- Blubberen.
+- Smakken.
+- Piepen.
+- Spetteren.
+- Krakende koelkastgeluiden.
+- Grappige geluiden bij het verzamelen van voedsel.
+
+## 9. Moeilijkheid en gameplay
+
+Moeilijkheidsgraad: Hard.
+
+De speler moet:
+- Precieze sprongen maken.
+- Bewegende platforms gebruiken.
+- Vijanden ontwijken.
+- Aanvallen herkennen.
+- Geheimen ontdekken.
+
+Combineer uitdaging, verkenning en actie.
+
+Beoogde speeltijd: 30–60 seconden bij een succesvolle poging.
+
+Gebruik twee checkpoints:
+1. Na de eerste uitdaging.
+2. Na het smurriegebied.
+
+Behoud de standaard spelregels voor levens, gezondheid, schade, respawn en score.
+
+Zorg dat het level na een respawn altijd speelbaar blijft.
+
+## 10. Technische eisen
+
+- Gebruik Super Scratch V2.5.0.
+- Gebruik bestaande objecttypen en bestaande gameplaymechanieken.
+- Gebruik maximaal één nieuwe, speciaal geprogrammeerde mechaniek.
+- Geef alle objecten unieke ID's.
+- Zorg dat alle objecten binnen de wereldgrenzen liggen.
+- Gebruik een veilige startpositie.
+- Zorg dat alle verplichte sprongen haalbaar zijn.
+- Gebruik geen onbereikbare platforms.
+- Zorg dat de finish altijd bereikbaar is.
+- Gebruik de bestaande checkpoint- en respawnmechanieken.
+- Zorg dat de geheime bonusruimte optioneel blijft.
+- Voorkom dat decoratie onbedoeld botsingen veroorzaakt.
+- Zorg dat de boterham en het tosti-ijzer betrouwbaar samenwerken.
+
+De geheime boterhamroute moet als volgt werken:
+1. De speler verzamelt de beschimmelde boterham.
+2. De speler bereikt het tosti-ijzer.
+3. Het tosti-ijzer wordt geactiveerd.
+4. De uitgang wordt toegankelijk.
+
+De verborgen doorgang achter beschimmelde boterhammen leidt naar de optionele bonusruimte.
+
+## 11. Testen
+
+Test het level minimaal op de volgende punten:
+
+1. Kan een nieuwe speler de startpositie verlaten?
+2. Zijn alle verplichte sprongen haalbaar?
+3. Werken de drie vijanden met hun verschillende gedragingen?
+4. Is de kaasgeest achtervolging speelbaar?
+5. Werken beide checkpoints correct?
+6. Kan de speler de geheime bonusruimte bereiken en verlaten?
+7. Kunnen Jaap en Thomas worden bevrijd?
+8. Werkt het verzamelen en gebruiken van de beschimmelde boterham?
+9. Opent het tosti-ijzer de uitgang?
+10. Kan de speler het level daadwerkelijk voltooien?
+11. Blijven score en verzamelde beloningen correct na verlies van een leven?
+12. Is het level moeilijk maar niet oneerlijk?
+
+## 12. Belangrijk
+
+Behoud de creatieve keuzes van Jaap en Thomas. Verander het thema, verhaal, personages, vijanden en de levelstructuur niet zonder overleg.
+
+Je mag zelf technische beslissingen nemen over:
+- Exacte objectposities.
+- Afmetingen van platforms.
+- Bewegingsafstanden en snelheden.
+- Plaatsing van verzamelobjecten.
+- Details van de visuele vormgeving.
+- Technische implementatie binnen de bestaande architectuur.
+
+Geef na het bouwen een korte oplevering met:
+- Wat er gebouwd is.
+- Welke technische keuzes zijn gemaakt.
+- Welke onderdelen getest zijn.
+- Eventuele beperkingen of aandachtspunten.
+
+Het resultaat moet een volledig speelbaar, origineel en uitdagend Scratch-level zijn.

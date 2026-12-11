@@ -1,0 +1,1 @@
+Originele procedurele pixelart, animaties en gesynthetiseerde audio voor het ontwerp van Jaap en Thomas. Generator: scripts/generate-voedselafval.mjs. cover-illustrated.png en ending-illustrated.png: ingebouwde image_gen, 11 december 2026; prompts in IMAGE_PROMPTS.txt. Geen gekopieerde game-assets. Ontwerpafbeeldingen waren nog niet aangeleverd.
